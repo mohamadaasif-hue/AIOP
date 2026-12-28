@@ -53,3 +53,53 @@ header h1 {
 .error {
   color: #e0635f;
 }
+
+.muted {
+  color: #8b93a7;
+}
+
+.hw-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.hw-row:last-of-type {
+  border-bottom: none;
+}
+
+.hw-gpu {
+  margin-top: 0.75rem;
+}
+
+.hw-gpu h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8b93a7;
+  margin-bottom: 0.25rem;
+}
+
+.gpu {
+  margin-top: 0.4rem;
+}
+
+.gpu dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.gpu dt {
+  color: #8b93a7;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gpu dd {
+  margin: 0;
+}

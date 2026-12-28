@@ -5,7 +5,7 @@ Statuses: NOT STARTED / IN PROGRESS / IMPLEMENTED — NEEDS TESTING / COMPLETED 
 | Module | Purpose | Status | Tests | Notes |
 |---|---|---|---|---|
 | Foundation (Phase 0) | Project scaffold, backend + frontend running, connectivity, Git | COMPLETED AND VERIFIED | health test 1/1 + live browser check | |
-| Hardware Detection (Phase 1) | Structured hardware profile API | NOT STARTED | — | |
+| Hardware Detection (Phase 1) | Structured hardware profile API | COMPLETED AND VERIFIED | 3 tests + live nvidia-smi check | `/api/hardware` (CPU/mem/GPU, gated on missing NVIDIA) |
 | ROBOFLOW (Phase 2) | Independent telemetry monitor + WS stream | NOT STARTED | — | |
 | Benchmark Engine (Phase 3) | Reproducible CPU/GPU matmul benchmarks | NOT STARTED | — | |
 | Workload Manager (Phase 4) | Run/configure/stop workloads | NOT STARTED | — | |
