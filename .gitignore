@@ -1,0 +1,22 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Data
+backend/data/
+*.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local machine settings
+.claude/settings.local.json

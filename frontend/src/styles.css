@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  background: #0e1116;
+  color: #e6e8ee;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0e1116;
+  color: #e6e8ee;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  color: #8b93a7;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: #151a22;
+}
+
+.card h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8b93a7;
+  margin-bottom: 0.5rem;
+}
+
+.ok {
+  color: #4cc38a;
+}
+
+.error {
+  color: #e0635f;
+}

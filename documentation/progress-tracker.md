@@ -1,0 +1,16 @@
+# AIOP Progress Tracker
+
+Statuses: NOT STARTED / IN PROGRESS / IMPLEMENTED — NEEDS TESTING / COMPLETED AND VERIFIED / BLOCKED
+
+| Module | Purpose | Status | Tests | Notes |
+|---|---|---|---|---|
+| Foundation (Phase 0) | Project scaffold, backend + frontend running, connectivity, Git | COMPLETED AND VERIFIED | health test 1/1 + live browser check | |
+| Hardware Detection (Phase 1) | Structured hardware profile API | NOT STARTED | — | |
+| ROBOFLOW (Phase 2) | Independent telemetry monitor + WS stream | NOT STARTED | — | |
+| Benchmark Engine (Phase 3) | Reproducible CPU/GPU matmul benchmarks | NOT STARTED | — | |
+| Workload Manager (Phase 4) | Run/configure/stop workloads | NOT STARTED | — | |
+| Profiler + Analysis (Phase 5) | Correlated profiles, evidence-based bottlenecks | NOT STARTED | — | |
+| Optimization Engine (Phase 6) | Rule-based recommendations, approval flow | NOT STARTED | — | |
+| Verification (Phase 7) | Baseline vs optimized, regression detection | NOT STARTED | — | |
+| AI Inference (Phase 8) | PyTorch model lifecycle | NOT STARTED | — | |
+| Final App (Phase 9) | Dashboard, reports, packaging | NOT STARTED | — | |
