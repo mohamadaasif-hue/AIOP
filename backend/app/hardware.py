@@ -81,6 +81,12 @@ def _gpu_info() -> dict:
     return {"available": True, "driver_version": driver, "gpus": gpus}
 
 
+def gpu_state() -> dict:
+    """Gated GPU reading (ADR-009): `nvidia-smi` absent or failed means
+    `available: false` and no fabricated fields."""
+    return _gpu_info()
+
+
 def detect() -> dict:
     """Return a structured snapshot of the machine's CPU, memory and GPU."""
-    return {"cpu": _cpu_info(), "memory": _memory_info(), "gpu": _gpu_info()}
+    return {"cpu": _cpu_info(), "memory": _memory_info(), "gpu": gpu_state()}

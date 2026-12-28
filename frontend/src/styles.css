@@ -103,3 +103,8 @@ header h1 {
 .gpu dd {
   margin: 0;
 }
+
+.live-note {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
