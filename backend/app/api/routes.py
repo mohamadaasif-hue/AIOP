@@ -4,6 +4,7 @@ from pydantic import ValidationError as PydanticValidationError
 
 from app.benchmark import run_matmul_benchmark
 from app.hardware import detect
+from app.profiler import profile as profile_workload
 from app.telemetry import monitor
 from app.workloads import UnknownRun, UnknownWorkload, manager
 
@@ -60,6 +61,16 @@ def stop_workload(run_id: str) -> dict:
         return manager.stop(run_id)
     except UnknownRun:
         raise HTTPException(404, "unknown run") from None
+
+
+@api_router.post("/profile")
+def profile(body: StartWorkload) -> dict:
+    try:
+        return profile_workload(body.name, body.params, body.timeout_s)
+    except UnknownWorkload as e:
+        raise HTTPException(404, f"unknown workload '{e.name}'") from e
+    except PydanticValidationError as e:
+        raise HTTPException(422, str(e)) from e
 
 
 @api_router.websocket("/telemetry")

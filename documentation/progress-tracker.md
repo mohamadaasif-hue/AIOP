@@ -9,7 +9,7 @@ Statuses: NOT STARTED / IN PROGRESS / IMPLEMENTED — NEEDS TESTING / COMPLETED 
 | ROBOFLOW (Phase 2) | Independent telemetry monitor + WS stream | NOT STARTED | — | |
 | Benchmark Engine (Phase 3) | Reproducible CPU/GPU matmul benchmarks | IMPLEMENTED — NEEDS TESTING | benchmark test 1/1 + full suite 7/7 x3 | `/api/benchmark` (numpy CPU matmul, ADR-007 protocol; torch GPU path deferred to Phase 8) |
 | Workload Manager (Phase 4) | Run/configure/stop workloads | IMPLEMENTED — NEEDS TESTING | workload tests 6/6 + full suite 13/13 x3 | `/api/workloads` (fixed registry: matmul, copy — ADR-006; daemon threads, stop + hard timeout) |
-| Profiler + Analysis (Phase 5) | Correlated profiles, evidence-based bottlenecks | NOT STARTED | — | |
+| Profiler + Analysis (Phase 5) | Correlated profiles, evidence-based bottlenecks | IMPLEMENTED — NEEDS TESTING | profiler tests 5/5 + full suite 18/18 x3 | `/api/profile` (in-memory: samples process CPU/RAM during a run, classifies cpu/memory/low-utilization/timed_out from measured numbers — ADR-009/010; no fabricated values. SQLite persistence deferred to ADR-004) |
 | Optimization Engine (Phase 6) | Rule-based recommendations, approval flow | NOT STARTED | — | |
 | Verification (Phase 7) | Baseline vs optimized, regression detection | NOT STARTED | — | |
 | AI Inference (Phase 8) | PyTorch model lifecycle | NOT STARTED | — | |
