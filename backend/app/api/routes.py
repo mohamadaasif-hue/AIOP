@@ -1,5 +1,6 @@
 from fastapi import APIRouter, WebSocket
 
+from app.benchmark import run_matmul_benchmark
 from app.hardware import detect
 from app.telemetry import monitor
 
@@ -14,6 +15,11 @@ def health() -> dict:
 @api_router.get("/hardware")
 def hardware() -> dict:
     return detect()
+
+
+@api_router.get("/benchmark")
+def benchmark(size: int = 512, iterations: int = 5) -> dict:
+    return run_matmul_benchmark(size=size, iterations=iterations)
 
 
 @api_router.websocket("/telemetry")
