@@ -7,6 +7,7 @@ from app.hardware import detect
 from app.optimizer import approve, get, list_by_profile, recommend, reject
 from app.profiler import profile as profile_workload
 from app.telemetry import monitor
+from app.verification import verify
 from app.workloads import UnknownRun, UnknownWorkload, manager
 
 api_router = APIRouter(prefix="/api")
@@ -117,6 +118,19 @@ def optimizer_reject(rec_id: str) -> dict:
         raise HTTPException(404, "unknown recommendation") from None
     except ValueError as e:
         raise HTTPException(409, str(e)) from e
+
+
+class VerifyBody(BaseModel):
+    baseline: dict
+    optimized: dict
+
+
+@api_router.post("/verify")
+def verify_endpoint(body: VerifyBody) -> dict:
+    try:
+        return verify(body.baseline, body.optimized)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
 
 
 @api_router.websocket("/telemetry")
