@@ -4,6 +4,7 @@ from pydantic import ValidationError as PydanticValidationError
 
 from app.benchmark import run_matmul_benchmark
 from app.hardware import detect
+from app.optimizer import approve, get, list_by_profile, recommend, reject
 from app.profiler import profile as profile_workload
 from app.telemetry import monitor
 from app.workloads import UnknownRun, UnknownWorkload, manager
@@ -71,6 +72,51 @@ def profile(body: StartWorkload) -> dict:
         raise HTTPException(404, f"unknown workload '{e.name}'") from e
     except PydanticValidationError as e:
         raise HTTPException(422, str(e)) from e
+
+
+class OptimizeBody(BaseModel):
+    profile: dict
+
+
+@api_router.post("/optimizer/recommend")
+def optimizer_recommend(body: OptimizeBody) -> dict:
+    try:
+        return recommend(body.profile)
+    except (ValueError, TypeError) as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@api_router.get("/optimizer/profiles/{profile_id}")
+def optimizer_list(profile_id: str) -> list:
+    return list_by_profile(profile_id)
+
+
+@api_router.get("/optimizer/recommendations/{rec_id}")
+def optimizer_get(rec_id: str) -> dict:
+    try:
+        return get(rec_id)
+    except KeyError:
+        raise HTTPException(404, "unknown recommendation") from None
+
+
+@api_router.post("/optimizer/recommendations/{rec_id}/approve")
+def optimizer_approve(rec_id: str) -> dict:
+    try:
+        return approve(rec_id)
+    except KeyError:
+        raise HTTPException(404, "unknown recommendation") from None
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
+
+
+@api_router.post("/optimizer/recommendations/{rec_id}/reject")
+def optimizer_reject(rec_id: str) -> dict:
+    try:
+        return reject(rec_id)
+    except KeyError:
+        raise HTTPException(404, "unknown recommendation") from None
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
 
 
 @api_router.websocket("/telemetry")
