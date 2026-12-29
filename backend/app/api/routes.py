@@ -1,8 +1,11 @@
-from fastapi import APIRouter, WebSocket
+from fastapi import APIRouter, HTTPException, WebSocket
+from pydantic import BaseModel
+from pydantic import ValidationError as PydanticValidationError
 
 from app.benchmark import run_matmul_benchmark
 from app.hardware import detect
 from app.telemetry import monitor
+from app.workloads import UnknownRun, UnknownWorkload, manager
 
 api_router = APIRouter(prefix="/api")
 
@@ -20,6 +23,43 @@ def hardware() -> dict:
 @api_router.get("/benchmark")
 def benchmark(size: int = 512, iterations: int = 5) -> dict:
     return run_matmul_benchmark(size=size, iterations=iterations)
+
+
+class StartWorkload(BaseModel):
+    name: str
+    params: dict = {}
+    timeout_s: float = 30.0
+
+
+@api_router.post("/workloads")
+def start_workload(body: StartWorkload) -> dict:
+    try:
+        return manager.start(body.name, body.params, body.timeout_s)
+    except UnknownWorkload as e:
+        raise HTTPException(404, f"unknown workload '{e.name}'") from e
+    except PydanticValidationError as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@api_router.get("/workloads")
+def list_workloads() -> list:
+    return manager.list_runs()
+
+
+@api_router.get("/workloads/{run_id}")
+def get_workload(run_id: str) -> dict:
+    try:
+        return manager.get_run(run_id)
+    except UnknownRun:
+        raise HTTPException(404, "unknown run") from None
+
+
+@api_router.post("/workloads/{run_id}/stop")
+def stop_workload(run_id: str) -> dict:
+    try:
+        return manager.stop(run_id)
+    except UnknownRun:
+        raise HTTPException(404, "unknown run") from None
 
 
 @api_router.websocket("/telemetry")

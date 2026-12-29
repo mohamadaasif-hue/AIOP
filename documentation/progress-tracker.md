@@ -8,7 +8,7 @@ Statuses: NOT STARTED / IN PROGRESS / IMPLEMENTED — NEEDS TESTING / COMPLETED 
 | Hardware Detection (Phase 1) | Structured hardware profile API | COMPLETED AND VERIFIED | 3 tests + live nvidia-smi check | `/api/hardware` (CPU/mem/GPU, gated on missing NVIDIA) |
 | ROBOFLOW (Phase 2) | Independent telemetry monitor + WS stream | NOT STARTED | — | |
 | Benchmark Engine (Phase 3) | Reproducible CPU/GPU matmul benchmarks | IMPLEMENTED — NEEDS TESTING | benchmark test 1/1 + full suite 7/7 x3 | `/api/benchmark` (numpy CPU matmul, ADR-007 protocol; torch GPU path deferred to Phase 8) |
-| Workload Manager (Phase 4) | Run/configure/stop workloads | NOT STARTED | — | |
+| Workload Manager (Phase 4) | Run/configure/stop workloads | IMPLEMENTED — NEEDS TESTING | workload tests 6/6 + full suite 13/13 x3 | `/api/workloads` (fixed registry: matmul, copy — ADR-006; daemon threads, stop + hard timeout) |
 | Profiler + Analysis (Phase 5) | Correlated profiles, evidence-based bottlenecks | NOT STARTED | — | |
 | Optimization Engine (Phase 6) | Rule-based recommendations, approval flow | NOT STARTED | — | |
 | Verification (Phase 7) | Baseline vs optimized, regression detection | NOT STARTED | — | |
