@@ -3,9 +3,19 @@
 Hardware-aware performance engineering platform: detect → execute → monitor →
 measure → profile → analyze → recommend → optimize → verify → report.
 
+![AIOP Dashboard](documentation/dashboard.jpg)
+
 ## Status
 
-Phase 0 (foundation) in progress. See `documentation/progress-tracker.md`.
+All 9 phases complete. See `documentation/progress-tracker.md`.
+
+## Quick start
+
+```powershell
+.\scripts\run.ps1
+```
+
+Starts backend on :8000 and frontend on :5173; Ctrl+C stops both.
 
 ## Development
 
@@ -16,7 +26,7 @@ cd backend
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --port 8000
 ```
 
 API docs at http://localhost:8000/docs, health check at
