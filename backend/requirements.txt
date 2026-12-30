@@ -4,3 +4,4 @@ httpx>=0.27
 pytest>=8.0
 psutil>=6.0
 numpy>=1.26
+# torch: GPU path runs inside WSL (Ubuntu, ~/aiop-venv) — `wsl -d Ubuntu ~/aiop-venv/bin/python -m pip install torch`. Windows-side import is blocked by WDAC, so it is not installed in the project venv.

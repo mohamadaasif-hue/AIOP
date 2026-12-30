@@ -45,6 +45,112 @@ export async function fetchHardware(): Promise<HardwareResponse> {
   return response.json();
 }
 
+export interface BenchmarkResult {
+  device: "cpu" | "gpu";
+  size?: number;
+  iterations?: number;
+  min_s?: number;
+  median_s?: number;
+  mean_s?: number;
+  max_s?: number;
+  gpu_name?: string;
+  torch_version?: string;
+  available?: boolean;
+  reason?: string;
+}
+
+export async function runBenchmark(
+  size: number,
+  iterations: number,
+  device: "cpu" | "gpu",
+): Promise<BenchmarkResult> {
+  const response = await fetch(
+    `${API_URL}/api/benchmark?size=${size}&iterations=${iterations}&device=${device}`,
+  );
+  if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+  return response.json();
+}
+
+export interface ProfileResult {
+  profile_id: string;
+  workload: string;
+  params: Record<string, number>;
+  status: string;
+  duration_s: number;
+  cpu: { mean_pct: number; max_pct: number };
+  memory: { baseline_rss_mb: number; peak_rss_mb: number; delta_rss_mb: number };
+  bottleneck: string;
+  evidence: string;
+}
+
+export async function runProfile(
+  name: string,
+  params: Record<string, number>,
+  timeout_s = 30,
+): Promise<ProfileResult> {
+  const response = await fetch(`${API_URL}/api/profile`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, params, timeout_s }),
+  });
+  if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+  return response.json();
+}
+
+export interface Recommendation {
+  rec_id: string;
+  profile_id: string;
+  workload: string;
+  category: string;
+  title: string;
+  rationale: string;
+  expected_effect: string;
+  status: string;
+}
+
+export async function recommend(profile: ProfileResult): Promise<Recommendation> {
+  const response = await fetch(`${API_URL}/api/optimizer/recommend`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ profile }),
+  });
+  if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+  return response.json();
+}
+
+export async function decideRecommendation(
+  rec_id: string,
+  decision: "approve" | "reject",
+): Promise<Recommendation> {
+  const response = await fetch(
+    `${API_URL}/api/optimizer/recommendations/${rec_id}/${decision}`,
+    { method: "POST" },
+  );
+  if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+  return response.json();
+}
+
+export interface VerifyResult {
+  baseline_mean_s: number;
+  optimized_mean_s: number;
+  delta_s: number;
+  delta_pct: number;
+  verdict: "improved" | "regressed" | "no_change";
+}
+
+export async function verify(
+  baseline: BenchmarkResult,
+  optimized: BenchmarkResult,
+): Promise<VerifyResult> {
+  const response = await fetch(`${API_URL}/api/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ baseline, optimized }),
+  });
+  if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+  return response.json();
+}
+
 export interface TelemetrySample {
   type: string;
   run_id: string;

@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, WebSocket
 from pydantic import BaseModel
 from pydantic import ValidationError as PydanticValidationError
 
-from app.benchmark import run_matmul_benchmark
+from app.benchmark import run_matmul_benchmark, run_matmul_benchmark_gpu
 from app.hardware import detect
 from app.optimizer import approve, get, list_by_profile, recommend, reject
 from app.profiler import profile as profile_workload
@@ -24,8 +24,16 @@ def hardware() -> dict:
 
 
 @api_router.get("/benchmark")
-def benchmark(size: int = 512, iterations: int = 5) -> dict:
-    return run_matmul_benchmark(size=size, iterations=iterations)
+def benchmark(size: int = 512, iterations: int = 5, device: str = "cpu") -> dict:
+    if device == "cpu":
+        return run_matmul_benchmark(size=size, iterations=iterations)
+    if device != "gpu":
+        raise HTTPException(422, "device must be 'cpu' or 'gpu'")
+    try:
+        return run_matmul_benchmark_gpu(size=size, iterations=iterations)
+    except RuntimeError as e:
+        # ADR-009/010: report the unavailability, never a fabricated number.
+        return {"device": "gpu", "available": False, "reason": str(e)}
 
 
 class StartWorkload(BaseModel):
